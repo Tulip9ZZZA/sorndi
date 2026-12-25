@@ -1,3 +1,14 @@
+<div align="center">
+  <img src="assets/logo/sorndi-lockup-horizontal.svg" alt="SornDi — Plan less. Teach better." width="420">
+  <p><strong>Local-first teacher workspace for Windows, Linux, and macOS.</strong></p>
+  <p>
+    <img alt="License" src="https://img.shields.io/badge/license-MIT-1F6E4E?style=flat-square">
+    <img alt="Version" src="https://img.shields.io/badge/version-0.3.0-1C1915?style=flat-square">
+    <img alt="Rust" src="https://img.shields.io/badge/built%20with-Rust-DEA584?style=flat-square">
+    <img alt="Offline" src="https://img.shields.io/badge/works-offline-1F6E4E?style=flat-square">
+  </p>
+</div>
+
 # SORNDI (สอนดี) v0.3.0
 
 SORNDI is a desktop app for teachers written in Rust. It runs offline on Windows, Linux, and macOS, stores everything in one local JSON file, and ships with a bundled Thai font (`NotoSansThai-Regular.ttf`) so older school computers render Thai text without installing extra system fonts.
@@ -17,11 +28,11 @@ There are no user accounts, no cloud sync, and no telemetry. Attendance, scorebo
 
 ## Installation
 
-Prebuilt archives are published on the GitHub Releases page whenever a `v*` tag is pushed.
+Prebuilt desktop archives are published automatically on the [GitHub Releases page](https://github.com/Tulip9ZZZA/sorndi/releases) whenever a `v*` tag is pushed. The `v0.3.0` release is built for Windows, Linux, and macOS from the Rust source.
 
 ### Windows (primary target)
 
-1. Download `sorndi-windows-x86_64.zip` from Releases and extract it to a folder such as `C:\SornDi`.
+1. Open [Releases](https://github.com/Tulip9ZZZA/sorndi/releases) and download `sorndi-windows-x86_64.zip` from the latest release.
 2. Double-click `sorndi-app.exe`.
 3. Because the binary is not code-signed yet, Windows SmartScreen may show a blue warning the first time you open it. Click **More info**, then **Run anyway**.
 
