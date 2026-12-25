@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo/sorndi-lockup-horizontal.svg" alt="SornDi — Plan less. Teach better." width="420">
+  <img src="assets/logo/sorndi-lockup-horizontal-white.svg" alt="SornDi — Plan less. Teach better." width="420">
   <p><strong>Local-first teacher workspace for Windows, Linux, and macOS.</strong></p>
   <p>
     <img alt="License" src="https://img.shields.io/badge/license-MIT-1F6E4E?style=flat-square">
