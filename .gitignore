@@ -1,28 +1,7 @@
-# OS noise
+/target/
+_inputs/
+*.zip
+sorndi-store.json
+*.json.tmp
 .DS_Store
 Thumbs.db
-*.log
-
-# Editor
-.vscode/
-.idea/
-*.swp
-
-# Never commit classroom data or backups
-*.bak
-sorndi-backup-*.json
-*backup*.json
-
-# Never commit local configuration or credentials
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
-credentials*.json
-secrets*.json
-
-# Build artifacts of experiments
-dist/

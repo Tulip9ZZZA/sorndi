@@ -5,26 +5,20 @@ on:
     branches: [main]
   pull_request:
 
-permissions:
-  contents: read
-
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 20
-      - name: Domain tests
-        run: node tests/run-tests.mjs
-      - name: App file integrity
-        run: |
-          test -s index.html
-          grep -q "SORNDI app" index.html || test "$(wc -c < index.html)" -gt 100000
-          echo "index.html present ($(wc -c < index.html) bytes)"
-      - name: Repo hygiene
-        run: |
-          ! grep -rn "TODO" README.md
-          test -f LICENSE
-          test -f CONTRIBUTING.md
+          components: rustfmt, clippy
+      - name: Install Linux GUI dev libs
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace

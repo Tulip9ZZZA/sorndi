@@ -1,0 +1,15 @@
+[package]
+name = "sorndi-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Pure domain crate containing all business logic and persistence models
+sorndi-core = { path = "../sorndi-core" }
+# Native desktop windowing, clipboard, and glow OpenGL renderer for Windows/Linux/macOS
+eframe = { version = "0.38.1", default-features = false, features = ["clipboard", "default_fonts", "glow", "x11", "wayland"] }
+# Immediate-mode UI widgets and font layout engine
+egui = "0.38.1"
+# Cross-platform user data directory resolution (%APPDATA% on Windows, XDG on Linux, Application Support on macOS)
+directories = "6.0.0"

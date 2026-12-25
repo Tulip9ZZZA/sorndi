@@ -1,147 +1,124 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-    <img src="assets/readme/hero-light.svg" alt="SornDi — Plan less. Teach better. A local-first teacher OS that keeps lessons, attendance, quizzes and scores in one connected record." width="100%">
-  </picture>
-  <p>
-    <a href="#-quick-start">Quick start</a> ·
-    <a href="#-what-it-does">Features</a> ·
-    <a href="#-why-it-is-different">Why it is different</a> ·
-    <a href="#-the-math">The math</a> ·
-    <a href="#-roadmap">Roadmap</a>
-  </p>
-  <p>
-    <img alt="License" src="https://img.shields.io/badge/license-MIT-1F6E4E?style=flat-square">
-    <img alt="Version" src="https://img.shields.io/badge/version-2.0.0-1C1915?style=flat-square">
-    <img alt="One file" src="https://img.shields.io/badge/app-one%20HTML%20file-1F6E4E?style=flat-square">
-    <img alt="No account" src="https://img.shields.io/badge/signup-none-1C1915?style=flat-square">
-    <a href="tests/run-tests.mjs"><img alt="Tests" src="https://img.shields.io/badge/tests-node%20--test-1F6E4E?style=flat-square"></a>
-  </p>
-</div>
+# SORNDI (สอนดี) v0.3.0
 
----
+SORNDI is a desktop app for teachers written in Rust. It runs offline on Windows, Linux, and macOS, stores everything in one local JSON file, and ships with a bundled Thai font (`NotoSansThai-Regular.ttf`) so older school computers render Thai text without installing extra system fonts.
 
-**SornDi** (from the Thai สอนดี, "teach well") is a classroom workspace that keeps planning, attendance, evidence, games and scores connected to the teaching session — and lets the teacher walk away with every byte of it.
+There are no user accounts, no cloud sync, and no telemetry. Attendance, scorebook math, lesson plans, classroom tools, and exports all run on the teacher's computer.
 
-It runs entirely in your browser. There is no server, no sign-up, no tracking, and nothing to install: the whole app is one `index.html` file. Your classroom record lives in your browser's local storage, and a full backup is one JSON file you own.
+## What is included
 
-| Today | Attendance | Scorebook | Quiz runner |
-| --- | --- | --- | --- |
-| ![Today view](assets/readme/shot-today.png) | ![Attendance](assets/readme/shot-attendance.png) | ![Scorebook](assets/readme/shot-scorebook.png) | ![Quiz runner](assets/readme/shot-quiz.png) |
+- Connected classroom records for classes, rosters, lessons, teaching sessions, attendance, assessments, scores, daily record templates, and quizzes.
+- Attendance rules that keep untouched rows as "Not recorded" instead of marking them absent, plus date-range checks, holiday blocks, and a correction history log.
+- Weighted scorebook math that excludes missing and excused entries instead of counting them as zero, maps totals onto the Thai 0-4 grading scale, and requires a teacher note when overriding a grade.
+- Offline quiz scoring (single or multi-select, all-or-nothing or clamped partial credit) stored as aggregate class tallies without per-student answer histories.
+- Offline Thai BE 2551 6-step lesson-plan prompt builder that outputs plain text you copy into any AI chat. SORNDI makes no network calls and stores no API keys.
+- Classroom tools: countdown timer, non-repeating student picker, balanced team splitter, and a class money-collection tracker with receipt text.
+- Local HTML exports for a printable scoreboard (with teacher signature lines) and a classroom link hub.
+- Optional behaviour points and a 20-star tracker, turned off by default in Settings (`behaviour_points_enabled = false`).
 
-Dark mode, Thai interface, and a mobile layout for the back of the classroom:
+## Installation
 
-| Dark | Thai (ไทย) | Mobile |
-| --- | --- | --- |
-| ![Dark mode](assets/readme/shot-dark.png) | ![Thai](assets/readme/shot-thai.png) | ![Mobile](assets/readme/shot-mobile.png) |
+Prebuilt archives are published on the GitHub Releases page whenever a `v*` tag is pushed.
 
-## 🧭 What it does
+### Windows (primary target)
 
-| Teaching job | SornDi v2 |
-| --- | --- |
-| Start the day | A **Today** view built from your timetable: sessions to teach, attendance due, reflections missing, next actions. |
-| Set up a class | Classrooms with subject, grade, room, term and a weekly timetable. |
-| Manage the roster | Numbered students, notes, paste-import ("one per line"), archive instead of delete. |
-| Plan a lesson | Objective plus an editable stage sequence generated from five evidence-informed templates, with a duration warning when the plan outgrows the timetable slot. |
-| Take attendance | Eight statuses plus *not recorded*, mark-all-present first, notes, live counts, and a correction history that records who changed what and when. Rows you never touch are never counted as absent. |
-| Score work | Weighted assessments where **missing is not zero and excused is not zero**, per-student weighted totals, and a "show the calculation" panel that prints the arithmetic. |
-| Record the day | Teacher-defined daily record templates (homework, reading log, equipment) with an explicit absence rule you can override. |
-| Run a quiz | A live multiple-choice quiz with timer, projector/tally mode (no student devices needed) or shared-device team mode, aggregate results saved to the session. |
-| Small utilities | Random student picker that exhausts the roster before repeating, team maker, and a room-sized timer. |
-| Take your data | Attendance CSV, scorebook CSV, daily log in Markdown, printable class report, quiz results CSV, and a complete JSON backup you can restore anywhere. |
-| Work in Thai | Full English/ไทย toggle, Thai Buddhist-calendar dates, Thai-aware name sorting. |
+1. Download `sorndi-windows-x86_64.zip` from Releases and extract it to a folder such as `C:\SornDi`.
+2. Double-click `sorndi-app.exe`.
+3. Because the binary is not code-signed yet, Windows SmartScreen may show a blue warning the first time you open it. Click **More info**, then **Run anyway**.
 
-## 🔍 Why it is different
+No installer, runtime, or internet connection is needed. To make it easy to open later, right-click `sorndi-app.exe` and choose **Pin to Start** or **Create shortcut**.
 
-Most teacher tools are cloud accounts. Your class lives in their database, behind their login, under their pricing. SornDi takes the opposite position, and the difference is mechanical, not marketing:
+### Linux
 
-1. **One connected session record.** A teaching session links the lesson, the attendance, the quiz results, the reflection and the next action. Exports read that one object, so the report agrees with what happened.
-2. **Local-first, for real.** The app is a single HTML file. No backend, no OAuth, no telemetry. Open it from a USB stick in a classroom with no internet and everything works.
-3. **The arithmetic is inspectable.** Every weighted total can show its own formula, which assessments were included, and why missing or excused work was excluded. Nothing is averaged in the dark.
-4. **Honest offline game mode.** The quiz runs on the projector with per-option tallies, or on one shared device in team rounds. No student accounts, no join-code server, no overpromised sync — multi-device live play is on the roadmap, not in the marketing.
+1. Download `sorndi-linux-x86_64.tar.gz` from Releases and extract it:
+   ```bash
+   tar -xzf sorndi-linux-x86_64.tar.gz
+   chmod +x sorndi-app
+   ./sorndi-app
+   ```
+2. Your desktop needs OpenGL drivers and either X11 or Wayland (standard on Ubuntu, Debian, Fedora, and Mint desktop installs).
 
-The full competitor study behind these choices — HiClass, Additio, iDoceo, Wayground, Nearpod, Wordwall, ClassDojo, Gimkit, Kahoot!, with dated captures and recorded limitations — is in [docs/COMPETITIVE-ANALYSIS.md](docs/COMPETITIVE-ANALYSIS.md).
+### macOS
 
-## 🚀 Quick start
+1. Download the archive for your Mac from Releases:
+   - Apple Silicon (M1, M2, M3, M4): `sorndi-macos-apple-silicon.tar.gz`
+   - Intel Mac: `sorndi-macos-intel.tar.gz`
+2. Extract it and run it from Terminal or Finder:
+   ```bash
+   tar -xzf sorndi-macos-apple-silicon.tar.gz
+   chmod +x sorndi-app
+   ./sorndi-app
+   ```
+3. Because the binary is not notarized with an Apple Developer certificate, macOS Gatekeeper may block the first launch. Either right-click `sorndi-app` and choose **Open**, or clear the quarantine flag once:
+   ```bash
+   xattr -dr com.apple.quarantine ./sorndi-app
+   ```
 
-**Option A — just open it.** Download `index.html` and double-click it. That is the whole install.
+## Building from source
 
-**Option B — clone the repo.**
+Install Rust from [rustup.rs](https://rustup.rs/) (Rust 1.85+ / edition 2024).
+
+### Linux build dependencies (Debian / Ubuntu)
 
 ```bash
-git clone https://github.com/Tulip9ZZZA/sorndi.git
+sudo apt-get update
+sudo apt-get install -y libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev libgtk-3-dev
+```
+
+Windows and macOS do not need extra system packages beyond standard Visual Studio C++ Build Tools (Windows) or Xcode Command Line Tools (`xcode-select --install` on macOS).
+
+### Build and run
+
+```bash
+git clone <your-repo-url>
 cd sorndi
-open index.html        # macOS
-# or: xdg-open index.html  (Linux)
-# or: start index.html     (Windows)
+cargo run --release -p sorndi-app
 ```
 
-**Option C — serve it** (nicer URLs, same app):
+To produce a standalone binary without launching it:
 
 ```bash
-npx serve .            # or: python3 -m http.server 8080
+cargo build --release -p sorndi-app
 ```
 
-**Option D — GitHub Pages.** Enable Pages on the `main` branch in your fork's settings; the app at the repo root *is* the site.
+The binary lands in `target/release/sorndi-app` (or `target\release\sorndi-app.exe` on Windows).
 
-First run: **Settings → Load demo class** gives you a realistic Grade 8 science class with 15 students, a taught session, scored assessments and a quiz — good for exploring before you trust it with real rosters.
+## Where your data lives
 
-**Try the loop the MVP promises:** create a class → paste your roster → generate a lesson from a template → open a session → take attendance → run the exit quiz in projector mode → write the reflection → export the daily log.
+SORNDI writes one JSON file (`sorndi-store.json`) using your operating system's standard app-data folder:
 
-Run the tests (Node 18+, no dependencies to install):
+- Windows: `%LOCALAPPDATA%\sorndi\sorndi\data\sorndi-store.json`
+- Linux: `~/.local/share/sorndi/sorndi-store.json`
+- macOS: `~/Library/Application Support/com.sorndi.sorndi/sorndi-store.json`
+
+To back up your records, copy that file to a USB drive or school folder. To restore or migrate from a SORNDI v2 JSON backup, replace `sorndi-store.json` with your v2 backup file before opening the app; SORNDI reads all 11 v2 collections and preserves unknown fields without dropping records.
+
+Exported HTML files (`scoreboard.html` and `link-hub.html`) are saved in the same folder next to `sorndi-store.json`.
+
+## Running checks and tests
+
+Run the full verification script:
 
 ```bash
-npm test               # runs: node tests/run-tests.mjs
+./scripts/verify.sh
 ```
 
-## 🧮 The math
+Or run each step directly:
 
-The scorebook policy is explicit:
-
-```text
-percentage(a)   = score / max_score × 100          (skipped when missing or excused)
-weighted_total  = Σ(percentage × weight) / Σ(weight)
-
-missing  → excluded from both sums, reported as "Missing: n (excluded)"
-excused  → excluded from both sums, reported as "Excused: n (excluded)"
-out-of-range scores are ignored, never invented
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 ```
 
-Every student's total has an info button that prints exactly this breakdown for that student. The same functions power the app and the test suite ([lib/sorndi-core.mjs](lib/sorndi-core.mjs), [tests/run-tests.mjs](tests/run-tests.mjs)).
+The test suite covers the 15 v2 parity checks, zero-loss v2 backup migration, Thai glyph coverage in both Proportional and Monospace fonts, attendance and grading rules, quiz scoring, offline prompt generation, local HTML exports, and EN/TH string-table parity.
 
-## 🔐 Your data
+## Project layout
 
-- Everything is stored in your browser's local storage under one key (`sorndi.v2`). Nothing leaves the device — the app makes zero network requests.
-- **Exports → Full backup (JSON)** produces a complete, human-readable copy. **Restore** replaces current data with a backup file.
-- Erasing is explicit: type `ERASE` to confirm.
-- Student privacy rules are built in: no student accounts, no public pages, no health data, no behavioural scoring. Details in [docs/DATA-AND-PRIVACY.md](docs/DATA-AND-PRIVACY.md).
+- `crates/sorndi-core`: Pure domain logic with zero GUI dependencies.
+- `crates/sorndi-app`: Desktop shell built on `eframe` and `egui` (`0.38.1`, glow renderer).
+- `assets/fonts/`: Bundled `NotoSansThai-Regular.ttf` and its `OFL.txt` license.
+- `docs/`: Reconstructed feature matrix (`FEATURES.md`), slice plan (`SLICE-PLAN.md`), and clean-room reference notes (`evidence/reverse-eng/`).
 
-## 🗺 Roadmap
+## License
 
-| Priority | Capability | Status |
-| --- | --- | --- |
-| P0 | Class, roster, timetable, Today | ✅ v2.0 |
-| P0 | Lesson templates with duration validation | ✅ v2.0 |
-| P0 | Sessions, attendance with correction history | ✅ v2.0 |
-| P0 | Live quiz: projector/tally + shared-device modes | ✅ v2.0 |
-| P0 | Exports: CSV, Markdown, print, JSON backup | ✅ v2.0 |
-| P1 | Multi-device live quiz over the local network (WebRTC, no internet) | Planned |
-| P1 | Spaced review queue driven by objectives and evidence | Planned |
-| P1 | QR attendance with manual fallback | Planned |
-| P2 | Objectives bank and objective-to-evidence mapping | Planned |
-| P2 | Open resource packs: import/export lessons and quizzes as files | Planned |
-| P3 | Community library with attribution and remix licences | Exploring |
-
-## 🤝 Contributing
-
-Issues and pull requests are welcome. Because the app is dependency-free vanilla JS, the bar for contributing is low: read [CONTRIBUTING.md](CONTRIBUTING.md), keep the design system consistent ([docs/BRAND.md](docs/BRAND.md)), and add a test when you touch the domain logic.
-
-Please never commit real student names, scores, or any personal classroom data.
-
-## 📄 License
-
-[MIT](LICENSE) — use it, fork it, run it at your school, build your business on it. The name and logo are SornDi's; the code is yours.
-
-## 🙏 Acknowledgements
-
-SornDi v2 was designed with a stack of open agent skills: the [logo-design](https://github.com/kaankiziltug/logo-design-skill) process for the Ledger-S mark, [brand-skills](https://github.com/cofoundy/brand-skills) for the identity system, [unslop](https://github.com/heydamir/unslop) for the interface discipline, [beautify-github-readme](https://github.com/oil-oil/beautify-github-readme) for this page, and an REA-style evidence discipline for the competitive teardown. Learning-science structure of the lesson templates follows retrieval practice and worked-example guidance summarised by AERO's spacing and retrieval guide.
+SORNDI is released under the MIT License (`LICENSE`). The bundled `NotoSansThai-Regular.ttf` font is licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).

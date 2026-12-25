@@ -1,32 +1,16 @@
 # Changelog
 
-All notable changes to SornDi are documented here. Format based on Keep a Changelog; versioning is SemVer.
-
-## [2.0.0] - 2026-11-10
-
-The complete rebuild. SornDi v2 is a local-first, single-file teacher OS with no accounts and no server — replacing the v1 web app that required OAuth and a MySQL database.
+## 0.3.0 (2026-12-24)
 
 ### Added
-- Single-file app (`index.html`): no install, no build step for users, no runtime dependencies.
-- Today view: sessions due, attendance pending, missing reflections, upcoming timetable slots.
-- Classrooms with subject, grade, room, term and weekly timetable.
-- Roster with numbered students, notes, archive, and one-per-line paste import.
-- Lessons: objective plus editable stages generated from five evidence-informed templates (retrieval, worked example, discussion, task, spaced review), with over-time and no-objective warnings.
-- Teaching sessions linked to lessons, with reflection and next action.
-- Attendance: eight statuses plus *not recorded*, mark-all-present, notes, live counts, keyboard entry (P/L/A/S/E/R), and correction history with actor and timestamp.
-- Scorebook: weighted assessments, missing/excused kept distinct from zero, per-student weighted totals, and a show-the-calculation panel.
-- Configurable daily record templates with an explicit, overridable absence rule.
-- Quiz studio and runner: projector/tally mode and shared-device team mode, timer, explanations, aggregate results saved to the session.
-- Tools: random student picker (no repeats until the roster is exhausted), team maker, class timer.
-- Exports: attendance CSV, scorebook CSV, daily log Markdown, printable class report, quiz results CSV, full JSON backup and restore, verified erase.
-- English/ไทย interface with Thai Buddhist-calendar dates; light/dark/system themes; mobile layout.
-- Domain library `lib/sorndi-core.mjs` shared by the app and the test suite; `npm test` runs it on Node 18+.
-
-### Changed
-- Brand rebuilt: Ledger-S mark, custom monoline wordmark, warm paper palette with Ledger Green accent, documented in docs/BRAND.md.
-- README and documentation rebuilt with dated competitive evidence (docs/COMPETITIVE-ANALYSIS.md).
-
-### Removed
-- Manus OAuth, server, tRPC, MySQL, and all cloud dependencies from v1.
-
-[2.0.0]: https://github.com/Tulip9ZZZA/sorndi/releases/tag/v2.0.0
+- Pure-Rust workspace (`sorndi-core` + `sorndi-app` on `eframe`/`egui` 0.38.1 glow renderer).
+- Bundled `NotoSansThai-Regular.ttf` + `OFL.txt` with headless glyph-coverage tests for both Proportional and Monospace families.
+- All 15 v2 parity tests ported verbatim to Rust (`crates/sorndi-core/tests/v2_parity.rs`).
+- Zero-loss v2-to-v3 JSON backup migration across all 11 collections + unknown top-level keys (`crates/sorndi-core/tests/v2_migration.rs`).
+- Attendance engine: holiday and term date-range validation, untouched-is-not-absent, composite-key idempotent upsert, and who/what/when history chain.
+- Grading engine: weights-sum-to-100 guard, Thai 0-4 interval scale lookup, explicit attendance-to-grade status map, and calculated-vs-final mark override with mandatory teacher note.
+- Typed `RecordBlock` enum with absence N/A prefill, and aggregate-only quiz scorer (single/multiple response inference, all-or-nothing, clamped partial credit).
+- Offline Thai BE 2551 6-step AI lesson-plan prompt builder (copyable text only, zero cloud calls or API keys).
+- Bilingual EN/TH UI string table with key-parity and full Thai glyph-coverage tests.
+- Local offline HTML exports (scoreboard with signature blocks, classroom link hub), classroom timer, fair non-repeating student picker, balanced team splitter, class money-collection tracker, and opt-in behaviour points/20-star tracker (`Settings.behaviour_points_enabled = false` by default).
+- Reconstructed 158-row `docs/FEATURES.md`, `docs/SLICE-PLAN.md`, and clean-room reverse-engineering catalogs in `docs/evidence/reverse-eng/`.

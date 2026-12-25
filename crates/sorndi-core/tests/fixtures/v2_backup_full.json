@@ -1,0 +1,210 @@
+{
+  "version": 2,
+  "settings": {
+    "lang": "th",
+    "theme": "light",
+    "teacherName": "ครูสมชาย ใจดี",
+    "school": "โรงเรียนบ้านหนองบัว"
+  },
+  "classes": [
+    {
+      "id": "cls_m2_sci",
+      "name": "ม.2/1 วิทยาศาสตร์",
+      "subject": "วิทยาศาสตร์",
+      "gradeLevel": "ม.2",
+      "room": "204",
+      "term": "1/2569",
+      "archived": false,
+      "createdAt": 1762732800000,
+      "timetable": [
+        { "day": 1, "start": "08:30", "end": "09:20" },
+        { "day": 3, "start": "10:20", "end": "11:10" }
+      ]
+    }
+  ],
+  "students": [
+    {
+      "id": "st_1",
+      "classId": "cls_m2_sci",
+      "studentNumber": "1",
+      "fullName": "เด็กหญิงอาริสา วงศ์อุไร",
+      "notes": "นั่งแถวหน้า",
+      "active": true
+    },
+    {
+      "id": "st_2",
+      "classId": "cls_m2_sci",
+      "studentNumber": "2",
+      "fullName": "เด็กชายโชคชัย หนึ่งพลับ",
+      "notes": "",
+      "active": true
+    },
+    {
+      "id": "st_3",
+      "classId": "cls_m2_sci",
+      "studentNumber": "3",
+      "fullName": "เด็กชายธันวา ภูมิพันธ์",
+      "notes": "ย้ายโรงเรียน",
+      "active": false
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj_1",
+      "classId": "cls_m2_sci",
+      "statement": "อธิบายการเปลี่ยนรูปพลังงานในวงจรไฟฟ้าอย่างง่าย"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les_1",
+      "classId": "cls_m2_sci",
+      "title": "การถ่ายโอนพลังงานในวงจรไฟฟ้า",
+      "objective": "อธิบายการเปลี่ยนรูปพลังงานในวงจรไฟฟ้าอย่างง่าย",
+      "template": "worked_example",
+      "stages": [
+        { "name": "ตัวอย่างนำคิด", "minutes": 10, "note": "" },
+        { "name": "ฝึกปฏิบัติร่วมกัน", "minutes": 15, "note": "จับคู่" }
+      ],
+      "plannedDate": "2026-11-10",
+      "status": "ready",
+      "createdAt": 1762732800000
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ses_1",
+      "classId": "cls_m2_sci",
+      "lessonId": "les_1",
+      "date": "2026-11-10",
+      "startTime": "08:30",
+      "status": "completed",
+      "reflection": "นักเรียนเข้าใจเรื่องถ่านไฟฉาย",
+      "nextAction": "ทบทวนวงจรขนานคาบหน้า",
+      "createdAt": 1762732800000
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_1",
+      "sessionId": "ses_1",
+      "studentId": "st_1",
+      "status": "present",
+      "note": "",
+      "history": [
+        {
+          "from": "late",
+          "to": "present",
+          "actor": "ครูสมชาย ใจดี",
+          "at": "2026-11-10T08:35:00Z"
+        }
+      ],
+      "updatedAt": "2026-11-10T08:35:00Z"
+    },
+    {
+      "id": "att_2",
+      "sessionId": "ses_1",
+      "studentId": "st_2",
+      "status": "legacy_custom_status",
+      "note": "edge case unknown status",
+      "history": [],
+      "updatedAt": "2026-11-10T08:36:00Z"
+    },
+    {
+      "id": "att_3",
+      "sessionId": "ses_1",
+      "studentId": "st_3",
+      "status": null,
+      "note": "",
+      "history": [],
+      "updatedAt": ""
+    }
+  ],
+  "assessments": [
+    {
+      "id": "asm_1",
+      "classId": "cls_m2_sci",
+      "name": "แบบทดสอบวงจรไฟฟ้า",
+      "category": "Quiz",
+      "date": "2026-11-10",
+      "maxScore": 10,
+      "weight": 2,
+      "objectiveId": "obj_1",
+      "createdAt": 1762732800000
+    },
+    {
+      "id": "asm_2",
+      "classId": "cls_m2_sci",
+      "name": "ใบงานทดลอง",
+      "category": "Classwork",
+      "date": "2026-11-10",
+      "maxScore": 20,
+      "weight": 1,
+      "objectiveId": "obj_1",
+      "createdAt": 1762732800000
+    }
+  ],
+  "scores": [
+    { "assessmentId": "asm_1", "studentId": "st_1", "value": 8.5 },
+    { "assessmentId": "asm_1", "studentId": "st_2", "value": "missing" },
+    { "assessmentId": "asm_2", "studentId": "st_1", "value": "excused" },
+    { "assessmentId": "asm_2", "studentId": "st_2", "value": null }
+  ],
+  "recordTemplates": [
+    {
+      "id": "rt_1",
+      "classId": "cls_m2_sci",
+      "name": "เช็กอุปกรณ์ทดลอง",
+      "fields": [
+        { "id": "f_1", "name": "สมุดบันทึก", "type": "check" }
+      ],
+      "createdAt": 1762732800000
+    }
+  ],
+  "recordEntries": [
+    {
+      "id": "re_1",
+      "templateId": "rt_1",
+      "sessionId": "ses_1",
+      "studentId": "st_1",
+      "fieldId": "f_1",
+      "value": "✓",
+      "auto": false,
+      "at": "2026-11-10T08:40:00Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "qz_1",
+      "classId": "cls_m2_sci",
+      "title": "ควิซท้ายคาบวงจรไฟฟ้า",
+      "objective": "อธิบายการเปลี่ยนรูปพลังงานในวงจรไฟฟ้าอย่างง่าย",
+      "seconds": 30,
+      "createdAt": 1762732800000,
+      "questions": [
+        {
+          "prompt": "วัสดุใดนำไฟฟ้าได้ดี",
+          "options": ["ไม้แห้ง", "ลวดทองแดง", "พลาสติก", "ยาง"],
+          "correct": 1,
+          "explanation": "โลหะเช่นทองแดงมีอิเล็กตรอนอิสระ"
+        }
+      ]
+    }
+  ],
+  "quizRuns": [
+    {
+      "id": "qr_1",
+      "quizId": "qz_1",
+      "sessionId": "ses_1",
+      "date": "2026-11-10",
+      "mode": "projector",
+      "results": [{ "q": 0, "tallies": [2, 12, 1, 0] }],
+      "teams": null,
+      "createdAt": 1762732800000
+    }
+  ],
+  "customExtraKeyFromV2Plugin": {
+    "preserved": true,
+    "note": "must survive v2->v3 migration"
+  }
+}
